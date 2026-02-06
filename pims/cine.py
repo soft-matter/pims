@@ -13,6 +13,7 @@
 from pims.frame import Frame
 from pims.base_frames import FramesSequence, index_attr
 from pims.utils.misc import FileLocker
+from pims.utils.linlut import apply_linLUT
 import time
 import struct
 import numpy as np
@@ -648,6 +649,10 @@ class Cine(FramesSequence):
                 # un-pack packed data
                 if (actual_bits == 10):
                     frame = _ten2sixteen(frame)
+                    # apply linLUT as specified in documentation for converting 10P -> 12 bit linear
+                    frame = apply_linLUT(frame)
+                    # Normalize black and white levels to full 12-bit range. Black level is 64 because of gamma function
+                    frame = np.interp(frame, [64,4064], [0,(2**12)-1]).astype(np.uint16)
                 elif (actual_bits == 12):
                     frame = _twelve2sixteen(frame)
                 elif (actual_bits % 8):
