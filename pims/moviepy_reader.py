@@ -5,7 +5,7 @@ import warnings
 try:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        from moviepy.editor import VideoFileClip
+        from moviepy import VideoFileClip
 except ImportError:
     VideoFileClip = None
 except RuntimeError:
