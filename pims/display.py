@@ -25,7 +25,7 @@ except ImportError:
 try:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        from moviepy.editor import VideoClip
+        from moviepy import VideoClip
 except ImportError:
     VideoClip = None
 except RuntimeError:
