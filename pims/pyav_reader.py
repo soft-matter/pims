@@ -361,8 +361,14 @@ class PyAVReaderIndexed(FramesSequence):
     def __len__(self):
         return self._len
 
+    def close(self):
+        if getattr(self, '_container', None) is not None:
+            self._container.close()
+            self._container = None
+        super().close()
+
     def __del__(self):
-        self._container.close()
+        self.close()
 
     @property
     def frame_shape(self):
