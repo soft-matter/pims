@@ -155,7 +155,7 @@ def open(sequence, **kwargs):
     >>> frame_shape = video.frame_shape # Pixel dimensions of video
     """
     files = glob.glob(sequence)
-    if len(files) > 1:
+    if len(files) > 1 or (len(files) == 1 and glob.has_magic(os.fspath(sequence))):
         # todo: test if ImageSequence can read the image type,
         #       delegate to subclasses as needed
         return ImageSequence(sequence, **kwargs)
