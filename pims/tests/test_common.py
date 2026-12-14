@@ -430,6 +430,21 @@ class TestVideo_PyAV_indexed(_image_series, unittest.TestCase):
         self.expected_len = 480
 
 
+class TestPyAVReaderIndexedClose(unittest.TestCase):
+    def test_del_without_container(self):
+        reader = pims.pyav_reader.PyAVReaderIndexed.__new__(
+            pims.pyav_reader.PyAVReaderIndexed)
+        reader._container = None
+        reader.__del__()
+        reader.close()
+
+    def test_failed_init_del(self):
+        _skip_if_no_PyAV()
+        with self.assertRaises(OSError):
+            pims.PyAVReaderIndexed('nonexistent_video_file.mov')
+        gc.collect()
+
+
 class TestVideo_ImageIO(_image_series, unittest.TestCase):
     def check_skip(self):
         _skip_if_no_ImageIO_ffmpeg()
