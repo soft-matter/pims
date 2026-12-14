@@ -544,6 +544,19 @@ class TestOpenFiles(unittest.TestCase):
         pims.open(os.path.join(path, 'image_sequence', '*.png')).close()
         clean_dummy_png(self.filepath, self.filenames)
 
+    def test_open_single_png_glob(self):
+        self.filepath = os.path.join(path, 'image_sequence_single')
+        self.filenames = ['img.png']
+        shape = (10, 11)
+        save_dummy_png(self.filepath, self.filenames, shape)
+        try:
+            with pims.open(os.path.join(self.filepath, '*.png')) as imgs:
+                self.assertIsInstance(imgs, pims.ImageSequence)
+                self.assertEqual(len(imgs), 1)
+                self.assertEqual(imgs[0].shape, shape)
+        finally:
+            clean_dummy_png(self.filepath, self.filenames)
+
     def test_open_mov(self):
         _skip_if_no_PyAV()
         pims.open(os.path.join(path, 'bulk-water.mov')).close()
