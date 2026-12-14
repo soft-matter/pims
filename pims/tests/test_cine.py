@@ -25,6 +25,16 @@ class _common_cine_sample_tests(object):
         assert self.cin.frame_rate
         assert len(self.cin.frame_shape) == 2
 
+    def test_epoch_trigger_time(self):
+        self.cin.header_dict['trigger_time'] = 0
+        frame = self.cin[0]
+        assert 'time_to_trigger' in frame.metadata['frame_time']
+        assert (frame.metadata['frame_time']['time_to_trigger']
+                == self.cin.get_time_to_trigger(0))
+
+        self.cin.frame_time_stamps[0] = (datetime.fromtimestamp(0), 0.25)
+        assert self.cin.get_time_to_trigger(0) == 0.25
+
 
 class test_legacy_cine_sample(_common_cine_sample_tests, unittest.TestCase):
     # File made by Nathan Keim in December 2008, using Phantom Camera Control

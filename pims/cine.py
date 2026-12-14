@@ -695,10 +695,9 @@ class Cine(FramesSequence):
     def get_time_to_trigger(self, i):
         """Get actual time (s) of frame i, relative to trigger."""
         ti = self.frame_time_stamps[i]
-        ti = ti[0].timestamp() + ti[1]
-        tt= self.trigger_time
-        tt = tt['datetime'].timestamp() + tt['second_fraction']
-        return ti - tt
+        tt = self.trigger_time
+        return ((ti[0] - tt['datetime']).total_seconds()
+                + ti[1] - tt['second_fraction'])
 
     def get_frame_rate_avg(self, error_tol=1e-3):
         """Compute mean frame rate (Hz), on the basis of frame time stamps.
